@@ -1,0 +1,7 @@
+/* Castle Lawns typography
+   - Display (headings, logo, crest feel): Instrument Serif
+   - Body (nav, descriptions): Inter
+   Fonts are imported from Google Fonts. If the site must run fully offline,
+   self-host these files and swap the @import for @font-face rules. */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');

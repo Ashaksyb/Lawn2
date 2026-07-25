@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#FBF8F1"/>
+  <!-- Shield / crest -->
+  <path d="M32 8 L52 15 V32 C52 44 43 52 32 56 C21 52 12 44 12 32 V15 Z"
+        fill="#1F3D2B" stroke="#C9A84C" stroke-width="2"/>
+  <!-- Castle battlements -->
+  <path d="M23 26 h4 v-3 h3 v3 h4 v-3 h3 v3 h4 v9 h-18 z" fill="#C9A84C"/>
+  <!-- Blade of grass -->
+  <path d="M32 46 C30 40 29 36 32 31 C35 36 34 40 32 46 Z" fill="#DcC079"/>
+</svg>

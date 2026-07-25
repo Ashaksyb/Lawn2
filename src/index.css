@@ -1,0 +1,57 @@
+@import './styles/fonts.css';
+@import './styles/theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: theme('colors.cream.DEFAULT');
+  color: theme('colors.forest.dark');
+  font-family: theme('fontFamily.sans');
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utility layer additions */
+@layer components {
+  .container-x {
+    @apply max-w-7xl mx-auto px-6 sm:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-forest text-cream
+      font-medium transition-transform duration-200 hover:scale-[1.03]
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center rounded-full bg-gold text-forest-dark
+      font-medium transition-transform duration-200 hover:scale-[1.03]
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-forest;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-full border border-forest/30
+      text-forest font-medium transition-colors duration-200 hover:bg-forest hover:text-cream;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-forest/15 bg-white/70 px-4 py-3 text-forest
+      placeholder:text-forest/40 focus:outline-none focus:ring-2 focus:ring-gold;
+  }
+
+  .card {
+    @apply rounded-2xl border border-forest/10 bg-white/70 backdrop-blur-sm shadow-sm;
+  }
+}
