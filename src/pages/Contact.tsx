@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import ContactAssistant from '../components/ContactAssistant'
+import Icon, { type IconName } from '../components/Icon'
 import { supabase } from '../lib/supabase'
 import type { Lead } from '../lib/types'
+
+const methods: { icon: IconName; label: string; value: string; href: string }[] = [
+  { icon: 'phone', label: 'Call or text', value: '(248) 555-0123', href: 'tel:+12485550123' },
+  { icon: 'mail', label: 'Email', value: 'hello@castlelawns.com', href: 'mailto:hello@castlelawns.com' },
+  { icon: 'clock', label: 'Hours', value: 'Mon–Sat, 7am–7pm', href: '#' },
+]
 
 const topics: Array<{ value: Lead['topic']; label: string }> = [
   { value: 'general', label: 'General question' },
@@ -45,17 +52,36 @@ export default function Contact() {
   return (
     <div className="container-x py-16">
       <header className="max-w-2xl">
-        <p className="text-xs uppercase tracking-[0.28em] text-gold-dark">Reach us</p>
-        <h1 className="mt-4 font-display text-5xl leading-tight text-forest">
-          Let's talk about your <span className="italic text-gold-dark">lawn</span>.
+        <p className="eyebrow">Reach us</p>
+        <h1 className="mt-4 font-display text-5xl leading-[1.05] text-forest sm:text-6xl text-balance">
+          Let's talk about your lawn.
         </h1>
-        <p className="mt-5 text-forest/70 leading-relaxed">
+        <p className="mt-5 text-lg text-forest/70 leading-relaxed">
           Ask our assistant a quick question, or leave your details below and Jacob
           will follow up personally. No account required.
         </p>
       </header>
 
-      <div className="mt-12 grid gap-8 lg:grid-cols-2">
+      {/* Contact methods */}
+      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        {methods.map((m) => (
+          <a
+            key={m.label}
+            href={m.href}
+            className="flex items-center gap-4 rounded-2xl border border-forest/10 bg-white/70 p-5 transition-colors hover:border-gold/50"
+          >
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold-dark">
+              <Icon name={m.icon} size={22} />
+            </span>
+            <span>
+              <span className="block text-xs uppercase tracking-wide text-forest/50">{m.label}</span>
+              <span className="block font-medium text-forest">{m.value}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div className="mt-10 grid gap-8 lg:grid-cols-2">
         {/* Lead form */}
         <div className="card p-8">
           <h2 className="font-display text-2xl text-forest">Send a message</h2>

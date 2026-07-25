@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import Reveal from '../components/Reveal'
+import Icon from '../components/Icon'
 import { PRICING, PLAN_LABELS, SIZE_LABELS, type PlanType, type LawnSize } from '../lib/types'
 import { REWARD_INTERVAL } from '../lib/rewards'
 
@@ -8,17 +10,17 @@ const sizes: LawnSize[] = ['small', 'medium', 'large']
 export default function Pricing() {
   return (
     <div className="container-x py-16">
-      <header className="max-w-2xl">
-        <p className="text-xs uppercase tracking-[0.28em] text-gold-dark">Pricing</p>
-        <h1 className="mt-4 font-display text-5xl leading-tight text-forest">
-          Premium results, <span className="italic text-gold-dark">reasonable</span> rates.
+      <Reveal as="header" className="max-w-2xl">
+        <p className="eyebrow">Pricing</p>
+        <h1 className="mt-4 font-display text-5xl leading-[1.05] text-forest sm:text-6xl text-balance">
+          Premium results, reasonable rates.
         </h1>
-        <p className="mt-5 text-forest/70 leading-relaxed">
-          The prices below are rough estimates and may vary by scope of work and
+        <p className="mt-5 text-lg text-forest/70 leading-relaxed">
+          The prices below are honest estimates and may vary by scope of work and
           time on site. For a precise quote, reach out and Jacob will follow up
           personally.
         </p>
-      </header>
+      </Reveal>
 
       {/* Grid — desktop table */}
       <div className="mt-12 hidden overflow-hidden rounded-2xl border border-forest/10 md:block">
@@ -70,9 +72,9 @@ export default function Pricing() {
       </p>
 
       {/* Rewards callout */}
-      <div className="mt-12 grid gap-6 rounded-2xl bg-gold/15 p-8 sm:grid-cols-[auto_1fr] sm:items-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-2xl font-display text-forest-dark">
-          10%
+      <div className="mt-12 grid gap-6 rounded-3xl bg-gold/15 p-8 sm:grid-cols-[auto_1fr] sm:items-center">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-forest-dark">
+          <Icon name="medal" size={30} />
         </div>
         <div>
           <h2 className="font-display text-2xl text-forest">Every account earns rewards</h2>

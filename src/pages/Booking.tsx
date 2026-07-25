@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import Icon from '../components/Icon'
 import { supabase } from '../lib/supabase'
 import { demoAvailability, demoBookings, TIME_SLOTS } from '../lib/demoData'
 import { PLAN_LABELS, type Availability, type Booking, type PlanType } from '../lib/types'
@@ -103,7 +104,9 @@ export default function Booking() {
     return (
       <div className="container-x flex justify-center py-24">
         <div className="card max-w-lg p-10 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/20 text-2xl">✓</div>
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/20 text-gold-dark">
+            <Icon name="check" size={28} />
+          </div>
           <h1 className="mt-5 font-display text-3xl text-forest">You're booked!</h1>
           <p className="mt-3 text-sm text-forest/70">
             {type === 'recurring'
@@ -127,11 +130,11 @@ export default function Booking() {
   return (
     <div className="container-x py-16">
       <header className="max-w-2xl">
-        <p className="text-xs uppercase tracking-[0.28em] text-gold-dark">Book a service</p>
-        <h1 className="mt-4 font-display text-5xl leading-tight text-forest">
-          Reserve your <span className="italic text-gold-dark">slot</span>.
+        <p className="eyebrow">Book a service</p>
+        <h1 className="mt-4 font-display text-5xl leading-[1.05] text-forest sm:text-6xl text-balance">
+          Reserve your spot.
         </h1>
-        <p className="mt-5 text-forest/70 leading-relaxed">
+        <p className="mt-5 text-lg text-forest/70 leading-relaxed">
           Choose an open day from Jacob's calendar. Recurring plans auto-generate
           future visits; one-time cleanups book a single slot. You'll only ever see
           slots that are actually available.

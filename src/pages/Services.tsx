@@ -1,97 +1,114 @@
 import { Link } from 'react-router-dom'
+import Reveal from '../components/Reveal'
+import Icon, { type IconName } from '../components/Icon'
 
 interface Svc {
   name: string
   desc: string
+  icon: IconName
 }
 
 const summer: Svc[] = [
-  { name: 'Mowing', desc: 'Precision cuts at the ideal height for a lush, healthy, even lawn.' },
-  { name: 'Edging', desc: 'Crisp, defined borders along walks, drives, and beds for a manicured finish.' },
-  { name: 'Trimming', desc: 'Detailed string-trimming around fences, trees, and tight corners the mower misses.' },
-  { name: 'De-weeding', desc: 'Specialized, precision weed removal — available as a standalone individual service.' },
+  { name: 'Mowing', icon: 'mower', desc: 'Precision cuts at the ideal height for a lush, healthy, even lawn.' },
+  { name: 'Edging', icon: 'scissors', desc: 'Crisp, defined borders along walks, drives, and beds for a manicured finish.' },
+  { name: 'Trimming', icon: 'leaf', desc: 'Detailed string-trimming around fences, trees, and tight corners the mower misses.' },
+  { name: 'De-weeding', icon: 'sparkle', desc: 'Specialized, precision weed removal — available as a standalone individual service.' },
 ]
 
 const winter: Svc[] = [
-  { name: 'Snow removal', desc: 'Reliable, dependable clearing of drives and walkways after every snowfall.' },
-  { name: 'Ice removal', desc: 'Careful ice management to keep your property safe and passable all season.' },
-  { name: 'Salting', desc: 'Professional salting of drives and walkways to prevent refreeze and slips.' },
+  { name: 'Snow removal', icon: 'snowflake', desc: 'Reliable, dependable clearing of drives and walkways after every snowfall.' },
+  { name: 'Ice removal', icon: 'shield', desc: 'Careful ice management to keep your property safe and passable all season.' },
+  { name: 'Salting', icon: 'sparkle', desc: 'Professional salting of drives and walkways to prevent refreeze and slips.' },
 ]
 
-function ServiceColumn({
-  season, tagline, items, accent,
-}: {
-  season: string
-  tagline: string
-  items: Svc[]
-  accent: 'gold' | 'forest'
-}) {
+function ServiceRow({ items, dark = false }: { items: Svc[]; dark?: boolean }) {
   return (
-    <div className="card overflow-hidden">
-      <div className={`px-8 py-8 ${accent === 'forest' ? 'bg-forest text-cream' : 'bg-gold/15 text-forest'}`}>
-        <p className={`text-xs uppercase tracking-[0.28em] ${accent === 'forest' ? 'text-gold-light' : 'text-gold-dark'}`}>
-          {season}
-        </p>
-        <h2 className="mt-2 font-display text-3xl">{tagline}</h2>
-      </div>
-      <ul className="divide-y divide-forest/10">
-        {items.map((s) => (
-          <li key={s.name} className="flex gap-4 px-8 py-5">
-            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold" />
-            <div>
-              <h3 className="font-display text-xl text-forest">{s.name}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-forest/70">{s.desc}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      {items.map((s, i) => (
+        <Reveal
+          key={s.name}
+          delay={i * 80}
+          className={`flex gap-4 border-t pt-6 ${dark ? 'border-cream/15' : 'border-forest/10'}`}
+        >
+          <span
+            className={`mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+              dark ? 'bg-cream/10 text-gold-light' : 'bg-gold/15 text-gold-dark'
+            }`}
+          >
+            <Icon name={s.icon} size={22} />
+          </span>
+          <div>
+            <h3 className={`font-display text-xl ${dark ? 'text-cream' : 'text-forest'}`}>{s.name}</h3>
+            <p className={`mt-1 text-sm leading-relaxed ${dark ? 'text-cream/70' : 'text-forest/70'}`}>
+              {s.desc}
+            </p>
+          </div>
+        </Reveal>
+      ))}
     </div>
   )
 }
 
 export default function Services() {
   return (
-    <div className="container-x py-16">
-      <header className="max-w-2xl">
-        <p className="text-xs uppercase tracking-[0.28em] text-gold-dark">What we do</p>
-        <h1 className="mt-4 font-display text-5xl leading-tight text-forest">
-          Year-round care for your <span className="italic text-gold-dark">castle</span>.
-        </h1>
-        <p className="mt-5 text-forest/70 leading-relaxed">
-          From summer's meticulous maintenance to winter's dependable snow and ice
-          management, Castle Lawns keeps your property pristine in every season.
-        </p>
-      </header>
-
-      <div className="mt-12 grid gap-8 lg:grid-cols-2">
-        <ServiceColumn
-          season="Summer services"
-          tagline="Mowing, edging, trimming & de-weeding"
-          items={summer}
-          accent="gold"
-        />
-        <ServiceColumn
-          season="Winter services"
-          tagline="Snow & ice removal, salting"
-          items={winter}
-          accent="forest"
-        />
-      </div>
-
-      <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-2xl bg-forest px-8 py-10 text-cream sm:flex-row">
-        <div>
-          <h2 className="font-display text-2xl">Ready for a worry-free lawn?</h2>
-          <p className="mt-1 text-sm text-cream/70">
-            Book a recurring plan or a one-time cleanup in minutes.
+    <>
+      {/* Header */}
+      <section className="container-x pt-16 pb-4">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow">What we do</p>
+          <h1 className="mt-4 font-display text-5xl leading-[1.05] text-forest sm:text-6xl text-balance">
+            Year-round care for your castle.
+          </h1>
+          <p className="mt-5 text-lg leading-relaxed text-forest/70">
+            From summer's meticulous maintenance to winter's dependable snow and ice
+            management, Castle Lawns keeps your property pristine in every season.
           </p>
+        </Reveal>
+      </section>
+
+      {/* Summer */}
+      <section className="container-x py-16">
+        <Reveal className="flex items-center gap-4">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15 text-gold-dark">
+            <Icon name="mower" size={26} />
+          </span>
+          <div>
+            <p className="eyebrow">Summer services</p>
+            <h2 className="font-display text-3xl text-forest sm:text-4xl">Mowing, edging, trimming &amp; de-weeding</h2>
+          </div>
+        </Reveal>
+        <ServiceRow items={summer} />
+      </section>
+
+      {/* Winter */}
+      <section className="stripes-forest bg-forest text-cream">
+        <div className="container-x py-16">
+          <Reveal className="flex items-center gap-4">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-cream/10 text-gold-light">
+              <Icon name="snowflake" size={26} />
+            </span>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold-light">Winter services</p>
+              <h2 className="font-display text-3xl sm:text-4xl">Snow &amp; ice removal, salting</h2>
+            </div>
+          </Reveal>
+          <ServiceRow items={winter} dark />
         </div>
-        <div className="flex gap-3">
-          <Link to="/book" className="btn-gold px-8 py-3.5">Book now</Link>
-          <Link to="/pricing" className="btn-outline border-cream/30 px-8 py-3.5 text-cream hover:bg-cream hover:text-forest">
-            View pricing
-          </Link>
-        </div>
-      </div>
-    </div>
+      </section>
+
+      {/* Inline next-step (lighter than a full banner) */}
+      <section className="container-x py-16">
+        <Reveal className="flex flex-col items-start justify-between gap-4 border-t border-forest/10 pt-10 sm:flex-row sm:items-center">
+          <p className="max-w-md text-forest/70">
+            Not sure which services fit your property? Book a plan or ask Jacob for a
+            tailored recommendation.
+          </p>
+          <div className="flex gap-3">
+            <Link to="/book" className="btn-primary px-7 py-3.5">Book now</Link>
+            <Link to="/pricing" className="btn-outline px-7 py-3.5">View pricing</Link>
+          </div>
+        </Reveal>
+      </section>
+    </>
   )
 }

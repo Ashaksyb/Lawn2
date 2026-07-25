@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from './Icon'
 
 interface Msg {
   from: 'ai' | 'user'
@@ -64,7 +65,9 @@ export default function ContactAssistant() {
   return (
     <div className="card flex h-full flex-col overflow-hidden">
       <div className="flex items-center gap-3 border-b border-forest/10 bg-forest px-6 py-4 text-cream">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-forest-dark">✦</span>
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-forest-dark">
+          <Icon name="leaf" size={18} />
+        </span>
         <div>
           <p className="font-display text-lg leading-none">Castle Lawns Assistant</p>
           <p className="mt-1 text-xs text-cream/60">General questions · Jacob handles pricing</p>

@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Icon from '../components/Icon'
 import { supabase } from '../lib/supabase'
 import { demoReviews } from '../lib/demoData'
 import type { Review } from '../lib/types'
 
 function Stars({ n }: { n: number }) {
   return (
-    <span className="text-gold" aria-label={`${n} out of 5 stars`}>
-      {'★'.repeat(n)}
-      <span className="text-forest/20">{'★'.repeat(5 - n)}</span>
+    <span className="inline-flex gap-0.5" aria-label={`${n} out of 5 stars`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <span key={i} className={i < n ? 'text-gold' : 'text-forest/20'}>
+          <Icon name="star" size={18} />
+        </span>
+      ))}
     </span>
   )
 }
@@ -40,11 +44,11 @@ export default function Reviews() {
   return (
     <div className="container-x py-16">
       <header className="max-w-2xl">
-        <p className="text-xs uppercase tracking-[0.28em] text-gold-dark">Reviews</p>
-        <h1 className="mt-4 font-display text-5xl leading-tight text-forest">
-          What Metro Detroit is <span className="italic text-gold-dark">saying</span>.
+        <p className="eyebrow">Reviews</p>
+        <h1 className="mt-4 font-display text-5xl leading-[1.05] text-forest sm:text-6xl text-balance">
+          What Metro Detroit is saying.
         </h1>
-        <p className="mt-5 text-forest/70 leading-relaxed">
+        <p className="mt-5 text-lg text-forest/70 leading-relaxed">
           As a business established in 2026, we're just getting started — and we let
           our work speak first. Verified client reviews will appear here as they
           come in.
@@ -55,8 +59,8 @@ export default function Reviews() {
         <p className="mt-12 text-forest/50">Loading reviews…</p>
       ) : reviews.length === 0 ? (
         <div className="mt-12 card p-10 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/20 text-2xl">
-            ✦
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/20 text-gold-dark">
+            <Icon name="quote" size={26} />
           </div>
           <h2 className="mt-5 font-display text-2xl text-forest">
             Our first reviews are on the way
