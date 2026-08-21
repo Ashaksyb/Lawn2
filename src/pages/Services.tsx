@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
+import Img from '../components/Img'
 import Icon, { type IconName } from '../components/Icon'
+import { gallery, gallerySrc } from '../lib/gallery'
 
 interface Svc {
   name: string
@@ -63,6 +65,15 @@ export default function Services() {
             From summer's meticulous maintenance to winter's dependable snow and ice
             management, Castle Lawns keeps your property pristine in every season.
           </p>
+        </Reveal>
+
+        <Reveal delay={120} className="mt-10">
+          <Img
+            src={gallerySrc(gallery[0].file)}
+            alt={gallery[0].alt}
+            caption={gallery[0].caption}
+            className="aspect-[21/9] w-full rounded-3xl ring-1 ring-forest/10"
+          />
         </Reveal>
       </section>
 

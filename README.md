@@ -98,9 +98,12 @@ webhooks into n8n.
 
 - **Colors:** cream/white, gold, forest green (see `tailwind.config.js`).
 - **Type:** Instrument Serif (display/crest feel) + Inter (body).
-- **Imagery:** no completed-job photos yet — the hero uses a cinematic video
-  placeholder and the Reviews page is intentionally empty until real content
-  arrives. Swap in Jacob's photos when available.
+- **Imagery:** the hero uses a cinematic video; real project photos go in
+  [`public/gallery/`](public/gallery/README.md) and surface on the homepage
+  "Our Work" preview, the **Gallery** page, and the Services banner. Until a
+  file is present, a branded placeholder with the caption is shown, so the
+  layout is never broken. Filenames + captions live in
+  [`src/lib/gallery.ts`](src/lib/gallery.ts).
 
 ## Still outstanding from Jacob (tracked, not blocking)
 

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import HeroVideo from '../components/HeroVideo'
 import Reveal from '../components/Reveal'
+import Gallery from '../components/Gallery'
 import Icon, { type IconName } from '../components/Icon'
 import { PRICING } from '../lib/types'
 
@@ -167,6 +168,29 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* ---------- Our work ---------- */}
+      <section className="container-x py-24">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-xl">
+            <p className="eyebrow">Our work</p>
+            <h2 className="mt-4 font-display text-4xl text-forest sm:text-5xl">
+              Meticulous details, real properties.
+            </h2>
+            <p className="mt-4 text-forest/70">
+              A look at recent Metro Detroit projects — from golden Hakone grass to
+              crisply kept groundcover.
+            </p>
+          </div>
+          <Link to="/gallery" className="link-arrow text-base">
+            View the full gallery <Icon name="arrow-right" size={18} />
+          </Link>
+        </Reveal>
+
+        <div className="mt-12">
+          <Gallery limit={3} />
         </div>
       </section>
 

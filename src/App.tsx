@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Services from './pages/Services'
 import Pricing from './pages/Pricing'
 import Reviews from './pages/Reviews'
+import GalleryPage from './pages/Gallery'
 import Contact from './pages/Contact'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/reviews" element={<Reviews />} />
+          <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/book" element={<Booking />} />
           <Route path="/login" element={<Login />} />
