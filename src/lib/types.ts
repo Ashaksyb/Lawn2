@@ -78,6 +78,7 @@ export interface Booking {
 export interface Review {
   id: string
   author: string
+  location: string | null
   rating: number
   body: string
   status: 'pending' | 'published'

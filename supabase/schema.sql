@@ -109,11 +109,14 @@ create unique index if not exists bookings_no_double_book
 create table if not exists public.reviews (
   id         uuid primary key default gen_random_uuid(),
   author     text not null,
+  location   text,
   rating     integer not null check (rating between 1 and 5),
   body       text not null,
   status     text not null default 'pending',  -- pending | published
   created_at timestamptz not null default now()
 );
+-- If the table already exists from an earlier run, add the column.
+alter table public.reviews add column if not exists location text;
 
 -- ============================================================================
 -- Rewards trigger

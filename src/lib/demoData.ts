@@ -6,16 +6,16 @@ import type { Availability, Booking, Review, ServiceRecord } from './types'
  * Supabase project is wired up. Replaced by live queries in production.
  */
 
-// Reviews page is seeded with zero *published* reviews; one is pending
-// from a client (per spec).
+// The first published client review.
 export const demoReviews: Review[] = [
   {
-    id: 'r-pending-1',
-    author: 'Pending client review',
+    id: 'r-george',
+    author: 'George Dobrowitsky',
+    location: 'Birmingham Farms',
     rating: 5,
-    body: 'Awaiting Jacob to publish the first client review.',
-    status: 'pending',
-    created_at: '2026-07-01T00:00:00Z',
+    body: 'We had a major weeding job and they took care of it at a reasonable price.',
+    status: 'published',
+    created_at: '2026-08-20T00:00:00Z',
   },
 ]
 

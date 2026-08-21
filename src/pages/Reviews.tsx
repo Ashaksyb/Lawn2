@@ -10,7 +10,7 @@ function Stars({ n }: { n: number }) {
     <span className="inline-flex gap-0.5" aria-label={`${n} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <span key={i} className={i < n ? 'text-gold' : 'text-forest/20'}>
-          <Icon name="star" size={18} />
+          <Icon name="star" size={18} style={{ fill: i < n ? 'currentColor' : 'none' }} />
         </span>
       ))}
     </span>
@@ -49,9 +49,9 @@ export default function Reviews() {
           What Metro Detroit is saying.
         </h1>
         <p className="mt-5 text-lg text-forest/70 leading-relaxed">
-          As a business established in 2026, we're just getting started — and we let
-          our work speak first. Verified client reviews will appear here as they
-          come in.
+          Established in 2026, we're just getting started — and we let our work
+          speak first. Here's what neighbors around Metro Detroit have to say, with
+          more to come.
         </p>
       </header>
 
@@ -78,14 +78,20 @@ export default function Reviews() {
       ) : (
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {reviews.map((r) => (
-            <figure key={r.id} className="card p-8">
-              <Stars n={r.rating} />
-              <blockquote className="mt-4 text-lg leading-relaxed text-forest/85">
-                “{r.body}”
+            <figure key={r.id} className="card flex flex-col p-8">
+              <span className="text-gold-dark"><Icon name="quote" size={30} /></span>
+              <blockquote className="mt-3 flex-1 text-xl leading-relaxed text-forest/85">
+                {r.body}
               </blockquote>
-              <figcaption className="mt-5 font-display text-lg text-forest">
-                {r.author}
-              </figcaption>
+              <div className="mt-6 flex items-center justify-between">
+                <figcaption>
+                  <span className="block font-display text-lg text-forest">{r.author}</span>
+                  {r.location && (
+                    <span className="text-sm text-forest/55">{r.location} · Metro Detroit</span>
+                  )}
+                </figcaption>
+                <Stars n={r.rating} />
+              </div>
             </figure>
           ))}
         </div>

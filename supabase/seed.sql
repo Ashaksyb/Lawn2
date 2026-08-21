@@ -13,6 +13,8 @@ insert into public.availability (day, status, note) values
   (date '2026-08-20', 'open', null)
 on conflict (day) do nothing;
 
--- The one pending client review (placeholder until Jacob supplies the text):
-insert into public.reviews (author, rating, body, status) values
-  ('Pending client', 5, 'Awaiting the client''s review text before publishing.', 'pending');
+-- First published client review.
+insert into public.reviews (author, location, rating, body, status) values
+  ('George Dobrowitsky', 'Birmingham Farms', 5,
+   'We had a major weeding job and they took care of it at a reasonable price.',
+   'published');

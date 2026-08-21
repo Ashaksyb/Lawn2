@@ -1,24 +1,27 @@
 # Project photos
 
-Drop the client's real project photos here with these exact filenames. They
-appear automatically across the site (homepage "Our Work" preview, the Gallery
-page, and the Services page). Until a file is present, the site shows a tasteful
-branded placeholder with the caption — nothing looks broken.
+These are the client's real Metro Detroit project photos. They appear across
+the site: the homepage "Our Work" preview, the **Gallery** page, and the
+Services page banner. Captions and ordering are defined in
+[`src/lib/gallery.ts`](../../src/lib/gallery.ts).
 
-| Filename | Shows | Suggested photo |
-| --- | --- | --- |
-| `hakone-grass-walkway.jpg` | Homepage, Gallery, Services banner | Golden Japanese forest grass mounding along the brick walkway |
-| `hakone-grass-pine.jpg` | Homepage, Gallery | Chartreuse grass planted beneath the mature pine |
-| `shade-bed-hosta-heuchera.jpg` | Homepage, Gallery | Shade bed with hostas, purple heuchera & stone edging |
-| `juniper-vinca-streetview.jpg` | Gallery | Spreading juniper over glossy vinca groundcover |
-| `juniper-vinca-path.jpg` | Gallery | Established juniper & vinca along the brick path |
+| Filename | Subject |
+| --- | --- |
+| `hakone-grass-walkway.jpg` | Golden Hakone grass along a curved brick walkway (sunny) |
+| `hakone-grass-row-pine.jpg` | A row of golden grass beneath a mature pine |
+| `hakone-grass-pine-path.jpg` | Freshly mulched bed beneath a pine, brick path |
+| `hakone-grass-cluster.jpg` | Golden grass detail beneath the pines |
+| `shade-bed-hosta-heuchera.jpg` | Shade bed with hostas, heuchera & stone edging |
+| `juniper-vinca-streetview.jpg` | Juniper over vinca groundcover (wide street view) |
+| `juniper-vinca-path.jpg` | Established juniper & vinca along a brick path |
 
-## Guidelines
+## Replacing or adding photos
 
-- **Format:** JPG or WebP.
-- **Size:** landscape, ~1600px wide is plenty. Keep each file under ~400 KB
-  (compress before committing — these ship in the site bundle).
-- **Aspect:** the gallery crops to 4:3 and the Services banner to 21:9, so
-  leave a little headroom around the subject.
+Drop a new file in this folder and reference it from `src/lib/gallery.ts`. If a
+referenced file is missing, the site shows a tasteful branded placeholder with
+the caption rather than a broken image.
 
-To add, rename, or reorder photos, edit `src/lib/gallery.ts`.
+**Guidelines:** JPG or WebP, ~1200–1600px, ideally under ~400 KB each
+(the current photos are ~0.5 MB; compressing them further would trim page
+weight). The gallery crops to 4:3 and the Services banner to 21:9, so leave a
+little headroom around the subject.

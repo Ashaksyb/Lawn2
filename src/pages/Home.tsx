@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import HeroVideo from '../components/HeroVideo'
 import Reveal from '../components/Reveal'
 import Gallery from '../components/Gallery'
+import Testimonials from '../components/Testimonials'
 import Icon, { type IconName } from '../components/Icon'
 import { PRICING } from '../lib/types'
 
@@ -193,6 +194,9 @@ export default function Home() {
           <Gallery limit={3} />
         </div>
       </section>
+
+      {/* ---------- Testimonials ---------- */}
+      <Testimonials />
 
       {/* ---------- How it works ---------- */}
       <section className="container-x py-24">
